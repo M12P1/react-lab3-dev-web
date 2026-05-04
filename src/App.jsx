@@ -1,35 +1,32 @@
-import { useState } from 'react';
-import "./App.css";
-import { TaskInput } from './components/TaskInput';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import './App.css';
+import { PokemonPage } from './pages/PokemonPage';
+import { TasksPage } from './pages/TasksPage';
 
 function App() {
-  const [tasks, setTasks] = useState([]);
-
-  const addTask = (task) => {
-    setTasks([...tasks, {id : tasks.length, task : task}]);
-  }
-
-  const handleDelete = (id) => {
-    setTasks(tasks.filter(task => task.id !== id));
-  }
-
   return (
-    <>
-      <h1>My Task List</h1>
-      {
-        tasks.length === 0 ? (
-          <p>No tasks yet. Add a task to get started!</p>
-        ) : (
-          <ul>
-            {tasks.map((task, index) => (
-              <li key={index}>{task.task} <button className="delete-btn" onClick={() => handleDelete(task.id)}>Delete</button></li>
-            ))}
-          </ul>
-        )
-      }
-      <TaskInput onAddTask={addTask} />
-    </>
-  )
+    <BrowserRouter>
+      <div className="app-shell">
+        <header className="app-header">
+          <nav className="app-nav" aria-label="Navigation principale">
+            <Link to="/" className="app-link">
+              Tasks
+            </Link>
+            <Link to="/pokemon" className="app-link">
+              Page Pokémon
+            </Link>
+          </nav>
+        </header>
+
+        <main className="app-main">
+          <Routes>
+            <Route path="/" element={<TasksPage />} />
+            <Route path="/pokemon" element={<PokemonPage />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
